@@ -1,0 +1,45 @@
+[package]
+name = "swap-solana"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[features]
+# Crash points for tests; refuses to build in release mode.
+fault-injection = []
+
+[dependencies]
+anyhow = "1.0.105"
+bincode = "1"
+bs58 = "0.5"
+futures-util = "0.3"
+reqwest = { version = "0.12.28", default-features = false, features = ["rustls-tls", "json", "socks"] }
+sha2 = "0.10.9"
+solana-account-decoder-client-types = "4.5"
+solana-commitment-config = "3"
+solana-instruction = "4"
+solana-keypair = "4"
+solana-pubkey = { version = "4", features = ["curve25519"] }
+solana-rpc-client = "4.5"
+solana-rpc-client-types = "4.5"
+solana-signature = { version = "3", features = ["verify"] }
+solana-signer = "4"
+solana-transaction = "6"
+solana-transaction-status-client-types = "4.5"
+swap-core = { version = "0.1.0", path = "../swap-core" }
+thiserror = "2.0.21"
+tokio = { version = "1.53.4", features = ["time", "macros", "rt-multi-thread", "net", "io-util"] }
+tracing = "0.1.45"
+
+[dev-dependencies]
+anchor-lang = "1.2.2"
+base64 = "0.22"
+hex = "0.4"
+rand = "0.8"
+serde_json = "1"
+
+[dev-dependencies.xmr-sol-escrow]
+path = "../../onchain/programs/xmr-sol-escrow"
+features = ["no-entrypoint"]

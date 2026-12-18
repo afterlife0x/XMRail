@@ -1,0 +1,23 @@
+# Build output. onchain/target also holds the program's deploy keypair.
+target/
+onchain/target/
+.anchor/
+test-ledger/
+
+# Local test networks: chains, wallets, keys and logs.
+.localstack/
+.testnet/
+*.log
+
+# Secrets that must never be committed.
+master.key
+*-keypair.json
+id.json
+.env
+.env.*
+
+# Editors, tools and OS files.
+**/*.rs.bk
+__pycache__/
+*.pyc
+.DS_Store

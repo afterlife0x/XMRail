@@ -1,0 +1,98 @@
+{
+ "note": "Stagenet transaction from a test swap (Monero lock of 0.008 XMR to the joint address). View key and amounts are test data.",
+ "network": "stagenet",
+ "txid": "49cdf339db48cb3f08938ded15b540d0f9c2760873eea178b32a723bd168d192",
+ "block_height": 2273282,
+ "joint_address": "52314zkh6m8ctwZSqengb5azz6KaJbW8YB5TzpsdjSbQ37Bpe5GfmMU9g9FdsTAV78aTsyqJeof2kcrvN1Atss6UPVxqasQ",
+ "joint_view_secret": "0b9ec908582fd4c89c34debac364477430dcb1f6be1f97de297802f50fd5b401",
+ "expected": {
+  "output_key": "5226b4cb507cd7efeb90a3210294f50894db04b1f35d1933fb03180baf5effa3",
+  "amount": 8000000000
+ },
+ "tx": {
+  "version": 2,
+  "unlock_time": 0,
+  "extra": [
+   1,
+   162,
+   123,
+   167,
+   7,
+   79,
+   89,
+   102,
+   82,
+   171,
+   166,
+   170,
+   66,
+   12,
+   69,
+   53,
+   142,
+   138,
+   86,
+   63,
+   157,
+   68,
+   48,
+   157,
+   221,
+   162,
+   92,
+   39,
+   204,
+   231,
+   20,
+   173,
+   121,
+   2,
+   9,
+   1,
+   110,
+   82,
+   58,
+   114,
+   235,
+   244,
+   22,
+   189
+  ],
+  "vout": [
+   {
+    "amount": 0,
+    "target": {
+     "tagged_key": {
+      "key": "5226b4cb507cd7efeb90a3210294f50894db04b1f35d1933fb03180baf5effa3",
+      "view_tag": "fd"
+     }
+    }
+   },
+   {
+    "amount": 0,
+    "target": {
+     "tagged_key": {
+      "key": "045fec2b783cdb03c69a6ceabd80c80835f58de853ab1e41e4d9eb7037c632cc",
+      "view_tag": "ec"
+     }
+    }
+   }
+  ],
+  "rct_signatures": {
+   "type": 6,
+   "txnFee": 30400000,
+   "ecdhInfo": [
+    {
+     "amount": "83a780402c8ff23b"
+    },
+    {
+     "amount": "a5e46f869b93400c"
+    }
+   ],
+   "outPk": [
+    "8c4b6db1c99f51f5b766ee3a059803542ee1ce797cf76d1e58e180475821f864",
+    "098009d9aac0590bfaefc61b0668cceda30c0cdbb59d03dbbe26023d5237095c"
+   ]
+  }
+ }
+}

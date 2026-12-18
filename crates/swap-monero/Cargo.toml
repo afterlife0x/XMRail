@@ -1,0 +1,27 @@
+[package]
+name = "swap-monero"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+hex = "0.4.3"
+hkdf = "0.12"
+md-5 = "0.10"
+rand_core = { version = "0.6", features = ["getrandom"] }
+reqwest = { version = "0.13.3", default-features = false, features = ["json", "rustls", "socks"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10.9"
+swap-core = { version = "0.1.0", path = "../swap-core" }
+thiserror = "2.0.21"
+tokio = { version = "1.53.4", features = ["sync", "time"] }
+tracing = "0.1.45"
+zeroize = "1.8.2"
+
+[dev-dependencies]
+rand = "0.8"
+tokio = { version = "1.53.4", features = ["io-util", "macros", "net", "rt-multi-thread"] }

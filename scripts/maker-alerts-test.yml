@@ -1,0 +1,380 @@
+# What each rule in docs/maker-alerts.yml fires on, and that a healthy maker
+# fires none: promtool test rules scripts/maker-alerts-test.yml
+rule_files: [../docs/maker-alerts.yml]
+tests:
+  - name: a healthy maker
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'count(ALERTS) or vector(0)', eval_time: 10h, exp_samples: [{ labels: '{}', value: 0 }] }
+  - name: MakerDown
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '0x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerDown", alertstate="firing", job="maker", severity="page"}', value: 1 }] }
+  - name: MakerDeadlineNear
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '300x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerDeadlineNear", alertstate="firing", severity="page"}', value: 1 }] }
+  - name: MakerMayBeRobbed
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '1x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerMayBeRobbed", alertstate="firing", breaker="balance", severity="page"}', value: 1 }] }
+  - name: MakerCannotSave
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '1x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerCannotSave", alertstate="firing", breaker="persistence", severity="page"}', value: 1 }] }
+  - name: MakerActionsFail
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '1x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerActionsFail", alertstate="firing", breaker="failed_actions", severity="page"}', value: 1 }] }
+  - name: MakerBlind
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '1x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerBlind", alertstate="firing", severity="page"}', value: 1 }] }
+  - name: MakerDefrauded
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="bob",outcome="defrauded"}', values: '_x60 1x1140' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerDefrauded", alertstate="firing", outcome="defrauded", role="bob", severity="page"}', value: 1 }] }
+  - name: MakerSwapStuck
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '60000x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerSwapStuck", alertstate="firing", severity="page"}', value: 1 }] }
+  - name: MakerNotQuoting
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerNotQuoting", alertstate="firing", severity="ticket"}', value: 1 }] }
+  - name: MakerPriceSourceLost
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '0x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerPriceSourceLost", alertstate="firing", severity="ticket", source="kraken"}', value: 1 }] }
+  - name: MakerLowOnSol
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '0.1x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerLowOnSol", alertstate="firing", asset="sol", kind="wallet", severity="page"}', value: 1 }] }
+  - name: MakerFrozenXmr
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerFrozenXmr", alertstate="firing", cap="frozen_xmr", severity="ticket"}', value: 1 }] }
+  - name: MakerMirrorBehind
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '1x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '0x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerMirrorBehind", alertstate="firing", severity="page"}', value: 1 }] }
+  - name: MakerScreenListStale
+    interval: 1m
+    input_series:
+      - { series: 'up{job="maker"}', values: '1x1200' }
+      - { series: 'xss_maker_next_deadline_seconds', values: '5000x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="balance"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="failed_actions"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="persistence"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="deadline"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="wallets"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="health"}', values: '0x1200' }
+      - { series: 'xss_maker_breaker_tripped{breaker="attesters"}', values: '0x1200' }
+      - { series: 'xss_maker_persist_failures_total', values: '0x1200' }
+      - { series: 'xss_maker_swaps_finished_total{role="alice",outcome="swapped"}', values: '0+1x1200' }
+      - { series: 'xss_maker_oldest_swap_seconds', values: '3600x1200' }
+      - { series: 'xss_maker_quoting{direction="buy_xmr"}', values: '0x1200' }
+      - { series: 'xss_maker_quoting{direction="sell_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_price_source_used{source="kraken"}', values: '1x1200' }
+      - { series: 'xss_maker_inventory{asset="sol",kind="wallet"}', values: '5x1200' }
+      - { series: 'xss_maker_exposure{cap="frozen_xmr"}', values: '1x1200' }
+      - { series: 'xss_maker_exposure_limit{cap="frozen_xmr"}', values: '8x1200' }
+      - { series: 'xss_maker_mirror_behind', values: '0x1200' }
+      - { series: 'xss_maker_screen_list_stale', values: '1x1200' }
+    promql_expr_test:
+      - { expr: 'ALERTS', eval_time: 10h, exp_samples: [{ labels: 'ALERTS{alertname="MakerScreenListStale", alertstate="firing", severity="ticket"}', value: 1 }] }

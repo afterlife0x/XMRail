@@ -1,0 +1,289 @@
+{
+  "description": "Test vectors for xmr-sol-swap v1 (docs/PROTOCOL.md). All byte strings are hex; integers are little-endian where encoded. Regenerate with UPDATE_VECTORS=1 cargo test -p swap-core --test vectors.",
+  "domain_tags": {
+    "descriptor_envelope": "xmr-sol-swap/v1/descriptor\\0",
+    "identity_hkdf_info": "xmr-sol-swap/v1/identity",
+    "key_proof": "xmr-sol-swap/v1/spend-key-proof",
+    "key_proof_nonce": "xmr-sol-swap/v1/spend-key-proof-nonce",
+    "lock_commitment": "xmr-sol-swap/v1/lock-commitment\\0",
+    "maker_list_envelope": "xmr-sol-swap/v1/maker-list\\0",
+    "master_hkdf_info": "xmr-sol-swap/v1/master",
+    "memo_aad_tag": "xmr-sol-swap/v1/memo-aad",
+    "memo_key_info_prefix": "xmr-sol-swap/v1/memo-key",
+    "noise_prologue": "xmr-sol-swap/v1/noise",
+    "noise_static_hkdf_info": "xmr-sol-swap/v1/noise-static",
+    "noise_static_signature": "xmr-sol-swap/v1/noise-static\\0",
+    "quote_envelope": "xmr-sol-swap/v1/quote\\0",
+    "setup_ack": "xmr-sol-swap/v1/setup-ack\\0",
+    "spend": "xmr-sol-swap/v1/spend",
+    "terms": "xmr-sol-swap/v1/terms",
+    "terms_accept_envelope": "xmr-sol-swap/v1/terms-accept\\0",
+    "view": "xmr-sol-swap/v1/view"
+  },
+  "joint": {
+    "address": {
+      "mainnet": "45eYcVSEvTJAAZpTrD31LecK9KKtaMgJzLek7r7yuok83gKY7NBV3RQJMqKnyMZuqX6nJ4uogVrHE9iAFvSq683g6gNB7W2",
+      "stagenet": "55rahLMCa4QAAZpTrD31LecK9KKtaMgJzLek7r7yuok83gKY7NBV3RQJMqKnyMZuqX6nJ4uogVrHE9iAFvSq683g6fRQFgA",
+      "testnet": "9wC66k6WCpQAAZpTrD31LecK9KKtaMgJzLek7r7yuok83gKY7NBV3RQJMqKnyMZuqX6nJ4uogVrHE9iAFvSq683g6k2hhSo"
+    },
+    "spend_public": "6a351136662fc136cb247a7613b723d31f1d1a92c7431f757bf13512b77ddd10",
+    "view_public": "02a080e0485fef67c8a93214258dce228fdc56cd9dffa13412536f6f63803f32",
+    "view_secret": "141a84a440c257330b6f51d0397e8a6c44e21afb4c53a68d7901a51c7a596805"
+  },
+  "key_proof": {
+    "digest": "858c36c6f14a5dbef9a0cedc0b1d377d3657661739822c18ecbe03882ec41403",
+    "note": "Bob's proof of knowledge of his spend share; verifiers must accept it. Its nonce is hedged (§5.2): auxiliary randomness from a test-only stream.",
+    "proof": {
+      "commitment": "086eaae45c3665146e6a8b7ff166311859e15ba1ce79c42eb5f8c99e65b3b5ba",
+      "response": "7db424f80b8863823938502ded461ae023cdfac27b947966482e5646fff3630b"
+    },
+    "role_byte": 2,
+    "spend_public": "9c02cf7e344c2f2cc80ba920943704e28db78c8ae9cb44d0c3318777ae57ad16"
+  },
+  "keys": {
+    "alice": {
+      "derived": {
+        "spend_public": "512caa9e988d7d697fc964a186f6e44dc879ba2246f8ffa1948cb51a8235e48d",
+        "spend_secret": "fd2fff58b24bfc66e58c5426fbd768e6e1706ea179418cd7a10fa750bb9b9a04",
+        "view_public": "6452af82894baf65373a11f44c6d9f6f07ead935c0305b2b1b30a00f0cd32a8c",
+        "view_secret": "e9a893a6d499f3fbbcf90f2a1a4f3622dedf84b49acb74bd530224bab733db04"
+      },
+      "master": "d1f3745aa5e32cd857f98019d852f729c8cf717b012670aca9e966923039dc7e",
+      "role_byte": 1
+    },
+    "alice_master_with_bob_role_spend_secret": "c1f8c635a551714e8ca2c47665122f774d9d414ff99854c75d7d829677655907",
+    "bob": {
+      "derived": {
+        "spend_public": "9c02cf7e344c2f2cc80ba920943704e28db78c8ae9cb44d0c3318777ae57ad16",
+        "spend_secret": "27afde024f18bb66c77cb2d2cd925625ee8e381ddca37b3b6e8755cad5e8a508",
+        "view_public": "0568857b6c2f8c53a97f2549ffd68d689e3eac3eb73ce8fa8e0a2986355d2fd6",
+        "view_secret": "2b71f0fd6b2864374e7541a61f2f544a66029646b28731d025ff8062c2258d00"
+      },
+      "master": "f6665a35998426cd7ee2efd3f0c83bdd100aa07f621fe3c9378963274ec149a9",
+      "role_byte": 2
+    },
+    "digest": "858c36c6f14a5dbef9a0cedc0b1d377d3657661739822c18ecbe03882ec41403"
+  },
+  "lock_commitment": {
+    "maker_public": "332ebe8d27cb7323b3a401c1c13b5dd64bccc0e10ecda1c2b5d11a03779a85e5",
+    "maker_secret": "9999999999999999999999999999999999999999999999999999999999999999",
+    "message": "786d722d736f6c2d737761702f76312f6c6f636b2d636f6d6d69746d656e7400858c36c6f14a5dbef9a0cedc0b1d377d3657661739822c18ecbe03882ec414039c02cf7e344c2f2cc80ba920943704e28db78c8ae9cb44d0c3318777ae57ad166a351136662fc136cb247a7613b723d31f1d1a92c7431f757bf13512b77ddd1002a080e0485fef67c8a93214258dce228fdc56cd9dffa13412536f6f63803f32",
+    "signature": "29ded8d84dd9aac59f8d2b04a500f1351d0e32bf0a07ff9053001924e8645864844ae38e6e17bb8d65da1720003a5c7244dc0214384b224b5cf9eee7fafd8c0e"
+  },
+  "maker_keys": {
+    "identity_public": "63f4474fde8b4395aa5757f93804baaf042f1313c47796e73a49a9075315c2c5",
+    "identity_seed": "e0f16c575fe28c6f4631076124d64fe0692026098ad4e60e5c002450a5f880eb",
+    "master": "d1f3745aa5e32cd857f98019d852f729c8cf717b012670aca9e966923039dc7e",
+    "noise_protocol": "Noise_NX_25519_ChaChaPoly_SHA256",
+    "noise_static_public": "d1a36c9e94868611f1c48b71aea25907b577520f09dce825ed12c8f72410413a",
+    "noise_static_secret": "44185cd3264f43a18619aa2e76b985a2ad8b425c013970314bc1d61f95c0738c",
+    "noise_static_signature": "dc4156bfc524b67b3b10ab309a99a3a165b9e2ff59c730b83ed305c7d6c60869e00c661b591b34e6fd3dcde543e9970015395036c053de71967970b9c0f63a0a",
+    "note": "From the first master_secret. The Noise static key is X25519 (RFC 7748); the identity signs it."
+  },
+  "master_secret": [
+    {
+      "master": "d1f3745aa5e32cd857f98019d852f729c8cf717b012670aca9e966923039dc7e",
+      "monero_spend_key": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a10a"
+    },
+    {
+      "master": "f6665a35998426cd7ee2efd3f0c83bdd100aa07f621fe3c9378963274ec149a9",
+      "monero_spend_key": "93d5d995e7000ee7e815c9f9096010d9a6f066b3171d2da92270f153da03830f"
+    }
+  ],
+  "negative": {
+    "key_proofs": [
+      {
+        "digest": "858c36c6f14a5dbef9a0cedc0b1d377d3657661739822c18ecbe03882ec41403",
+        "proof": {
+          "commitment": "086eaae45c3665146e6a8b7ff166311859e15ba1ce79c42eb5f8c99e65b3b5ba",
+          "response": "7db424f80b8863823938502ded461ae023cdfac27b947966482e5646fff3630b"
+        },
+        "reason": "bound to Bob's role, presented as Alice's",
+        "role_byte": 1,
+        "spend_public": "9c02cf7e344c2f2cc80ba920943704e28db78c8ae9cb44d0c3318777ae57ad16"
+      },
+      {
+        "digest": "130800adfb601668c33f597fcbbdd4a26d6274fe4a405e74c0a1ee17d2661805",
+        "proof": {
+          "commitment": "086eaae45c3665146e6a8b7ff166311859e15ba1ce79c42eb5f8c99e65b3b5ba",
+          "response": "7db424f80b8863823938502ded461ae023cdfac27b947966482e5646fff3630b"
+        },
+        "reason": "bound to another swap digest",
+        "role_byte": 2,
+        "spend_public": "9c02cf7e344c2f2cc80ba920943704e28db78c8ae9cb44d0c3318777ae57ad16"
+      },
+      {
+        "digest": "858c36c6f14a5dbef9a0cedc0b1d377d3657661739822c18ecbe03882ec41403",
+        "proof": {
+          "commitment": "086eaae45c3665146e6a8b7ff166311859e15ba1ce79c42eb5f8c99e65b3b5ba",
+          "response": "6a881a5526eb75da0fd547d0cb40f9f423cdfac27b947966482e5646fff3631b"
+        },
+        "reason": "response not canonical (z + l)",
+        "role_byte": 2,
+        "spend_public": "9c02cf7e344c2f2cc80ba920943704e28db78c8ae9cb44d0c3318777ae57ad16"
+      }
+    ],
+    "note": "Every implementation must refuse each of these. Points fail the rules V1-V4 (§3.1), scalars V5 (§3.1), proofs §3.4.",
+    "points": [
+      {
+        "encoding": "eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+        "reason": "non-canonical encoding (y >= p)"
+      },
+      {
+        "encoding": "0100000000000000000000000000000000000000000000000000000000000080",
+        "reason": "negative zero: x = 0 with the sign bit set"
+      },
+      {
+        "encoding": "0100000000000000000000000000000000000000000000000000000000000000",
+        "reason": "the identity"
+      },
+      {
+        "encoding": "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+        "reason": "small order (torsion only)"
+      },
+      {
+        "encoding": "0200000000000000000000000000000000000000000000000000000000000000",
+        "reason": "not on the curve"
+      },
+      {
+        "encoding": "b067422b56c11c0788ce6d1dfc771da49a69b3dd736f50188f17cfe4983e3ccc",
+        "reason": "a valid point plus a torsion component"
+      }
+    ],
+    "scalars": [
+      {
+        "encoding": "0000000000000000000000000000000000000000000000000000000000000000",
+        "reason": "zero"
+      },
+      {
+        "encoding": "edd3f55c1a631258d69cf7a2def9de1400000000000000000000000000000010",
+        "reason": "not canonical: equal to l"
+      },
+      {
+        "encoding": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+        "reason": "not canonical: above l"
+      }
+    ]
+  },
+  "protocol_version": 1,
+  "recovery_memo": [
+    {
+      "context": {
+        "amount": 750000000,
+        "claim_point": "9c02cf7e344c2f2cc80ba920943704e28db78c8ae9cb44d0c3318777ae57ad16",
+        "depositor": "3333333333333333333333333333333333333333333333333333333333333333",
+        "mint": "0000000000000000000000000000000000000000000000000000000000000000",
+        "program_id": "2222222222222222222222222222222222222222222222222222222222222222",
+        "ready_required": false,
+        "recipient": "4444444444444444444444444444444444444444444444444444444444444444",
+        "refund_point": "512caa9e988d7d697fc964a186f6e44dc879ba2246f8ffa1948cb51a8235e48d",
+        "role_byte": 1,
+        "swap_id": "858c36c6f14a5dbef9a0cedc0b1d377d3657661739822c18ecbe03882ec41403",
+        "token_program": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "counterparty_view": "2b71f0fd6b2864374e7541a61f2f544a66029646b28731d025ff8062c2258d00",
+      "master": "d1f3745aa5e32cd857f98019d852f729c8cf717b012670aca9e966923039dc7e",
+      "monero_network_byte": 0,
+      "sealed": "c583a8a16930dd081b4ac90ebdd78b64ac35ad50768780e4348bacfe7a1823de91c7c7aa3b26cdb452dcb1161a94d319b89d41ab55950986ca7593932a462dba9049fd3d32649f58",
+      "sealer": "alice",
+      "xmr_amount": 500000000000,
+      "xmr_confirmations": 10,
+      "xmr_restore_height": 3100000
+    },
+    {
+      "context": {
+        "amount": 750000000,
+        "claim_point": "9c02cf7e344c2f2cc80ba920943704e28db78c8ae9cb44d0c3318777ae57ad16",
+        "depositor": "3333333333333333333333333333333333333333333333333333333333333333",
+        "mint": "0000000000000000000000000000000000000000000000000000000000000000",
+        "program_id": "2222222222222222222222222222222222222222222222222222222222222222",
+        "ready_required": false,
+        "recipient": "4444444444444444444444444444444444444444444444444444444444444444",
+        "refund_point": "512caa9e988d7d697fc964a186f6e44dc879ba2246f8ffa1948cb51a8235e48d",
+        "role_byte": 2,
+        "swap_id": "858c36c6f14a5dbef9a0cedc0b1d377d3657661739822c18ecbe03882ec41403",
+        "token_program": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "counterparty_view": "e9a893a6d499f3fbbcf90f2a1a4f3622dedf84b49acb74bd530224bab733db04",
+      "master": "f6665a35998426cd7ee2efd3f0c83bdd100aa07f621fe3c9378963274ec149a9",
+      "monero_network_byte": 0,
+      "sealed": "84114273a6dd4ed0e33e9689661231aa17e80f2c2606c144a8b13b66fea5c48eed0a77588d3ebc330f699edf7746e4ed93bf0832be0bf8ec7a573bcc2aad0bd06d5dc04648ee6f06",
+      "sealer": "bob",
+      "xmr_amount": 500000000000,
+      "xmr_confirmations": 10,
+      "xmr_restore_height": 3100000
+    }
+  ],
+  "setup_ack": {
+    "message": "786d722d736f6c2d737761702f76312f73657475702d61636b00858c36c6f14a5dbef9a0cedc0b1d377d3657661739822c18ecbe03882ec41403",
+    "note": "Signed with the lock_commitment maker key.",
+    "signature": "95bb3e8d316929e01cffccd901cc39c7c02b973e3c0647f320c04c651324e229d2fdb1123a5227f6cb3f695364e1d75c0fa317de21004a0de46282aa3bb29705"
+  },
+  "terms": [
+    {
+      "asset": "native",
+      "digest": "858c36c6f14a5dbef9a0cedc0b1d377d3657661739822c18ecbe03882ec41403",
+      "encoding": "010001111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222220033333333333333333333333333333333333333333333333333333333333333334444444444444444444444444444444444444444444444444444444444444444000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008017b42c000000000088526a740000000a00b004000018150000907e000000604d2f00000000002cd3496b0000000040420f002b2c0a00000000000100021bcd13c41cbae5cf2d761b4dc042d66346eed245ac6425cce70a2c0681ac1d494471ea141f5bf5fbff2979eef4542b3ef8256f036256e2528497de6e19bc319f55555555555555555555555555555555555555555555555555555555555555556666666666666666666666666666666666666666666666666666666666666666",
+      "json": {
+        "alice_entropy": "5555555555555555555555555555555555555555555555555555555555555555",
+        "alice_sol": "4Ss5JMkXAD9Z7cktFEdrqeMuT6jGMF1pVozTyPHZ6zT4",
+        "asset": {
+          "kind": "native"
+        },
+        "bob_entropy": "6666666666666666666666666666666666666666666666666666666666666666",
+        "bob_sol": "5bV6jUfhDHCQVA1WfKBUnXUsboJgoKgkzkKcxr3joew5",
+        "chain": "solana",
+        "expires_at": 1800000300,
+        "gas_top_up": 1000000,
+        "lock_window": 1200,
+        "monero_network": "mainnet",
+        "program_id": "3JF3sEqM796hk5WFqA6EtmEwJQ9quALszsfJyvXNQKy3",
+        "ready_required": false,
+        "sol_amount": 750000000,
+        "solana_genesis": "1111111111111111111111111111111111111111111111111111111111111111",
+        "t0_delay": 5400,
+        "t1_delay": 32400,
+        "upfront_fee_address": "83WMgWJk7FzbetAKTG3BgRHc7VwYx1mjabGp2uWhGfUpDFnYRDm9oa4j9gfgUtE3A2BXt7g4cMJemEoXbCQDRewaJwipaRx",
+        "upfront_fee_confirmations": 1,
+        "upfront_fee_xmr": 666667,
+        "version": 1,
+        "xmr_amount": 500000000000,
+        "xmr_confirmations": 10,
+        "xmr_restore_height": 3100000
+      }
+    },
+    {
+      "asset": "token",
+      "digest": "35c7a4c3b45e7826ee37cce0d23777dd3244752cc6b00e05faa57c1fdf8ccd84",
+      "encoding": "010001111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222220033333333333333333333333333333333333333333333333333333333333333334444444444444444444444444444444444444444444444444444444444444444777777777777777777777777777777777777777777777777777777777777777706ddf6e1ee758fde18425dbce46ccddab61afc4d83b90d27febdf928d8a18bfc8017b42c000000000088526a740000000a00b0040000302a0000302a000001604d2f00000000002cd3496b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055555555555555555555555555555555555555555555555555555555555555556666666666666666666666666666666666666666666666666666666666666666",
+      "json": {
+        "alice_entropy": "5555555555555555555555555555555555555555555555555555555555555555",
+        "alice_sol": "4Ss5JMkXAD9Z7cktFEdrqeMuT6jGMF1pVozTyPHZ6zT4",
+        "asset": {
+          "kind": "token",
+          "mint": "93MB2qRDNVLxbmmPuYpLdAqn3u2x9ZhaVZK5wELHueP8",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        "bob_entropy": "6666666666666666666666666666666666666666666666666666666666666666",
+        "bob_sol": "5bV6jUfhDHCQVA1WfKBUnXUsboJgoKgkzkKcxr3joew5",
+        "chain": "solana",
+        "expires_at": 1800000300,
+        "gas_top_up": 0,
+        "lock_window": 1200,
+        "monero_network": "mainnet",
+        "program_id": "3JF3sEqM796hk5WFqA6EtmEwJQ9quALszsfJyvXNQKy3",
+        "ready_required": true,
+        "sol_amount": 750000000,
+        "solana_genesis": "1111111111111111111111111111111111111111111111111111111111111111",
+        "t0_delay": 10800,
+        "t1_delay": 10800,
+        "upfront_fee_confirmations": 0,
+        "upfront_fee_xmr": 0,
+        "version": 1,
+        "xmr_amount": 500000000000,
+        "xmr_confirmations": 10,
+        "xmr_restore_height": 3100000
+      }
+    }
+  ]
+}

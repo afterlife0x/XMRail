@@ -1,0 +1,115 @@
+# Prometheus alerting rules for a maker (docs/MAKER.md).
+#
+# Scrape the address given to --metrics-listen under the job name `maker`, and
+# check this file with `promtool check rules docs/maker-alerts.yml`. Tested by
+# scripts/maker-alerts-test.yml.
+#
+#   severity: page   money may be at risk: look now
+#   severity: ticket the maker earns less than it could: look today
+groups:
+  - name: xmr-sol-swap-maker
+    rules:
+      - alert: MakerDown
+        expr: up{job="maker"} == 0 or absent(up{job="maker"})
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: The maker does not answer
+          description: Its swaps in progress have deadlines. Start it again; it goes on with them by itself.
+
+      - alert: MakerDeadlineNear
+        expr: xss_maker_next_deadline_seconds < 600
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: A swap must act within {{ $value | humanizeDuration }}
+          description: The maker should have acted long before. Look for errors in its log, and at the Solana RPCs.
+
+      - alert: MakerMayBeRobbed
+        expr: xss_maker_breaker_tripped{breaker="balance"} == 1
+        labels: { severity: page }
+        annotations:
+          summary: Funds left the maker's wallets and no swap explains it
+          description: If it was you, `maker-ctl resume`. If not, the keys on that machine are not only yours.
+
+      - alert: MakerCannotSave
+        expr: xss_maker_breaker_tripped{breaker="persistence"} == 1 or increase(xss_maker_persist_failures_total[15m]) > 0
+        labels: { severity: page }
+        annotations:
+          summary: The maker cannot write the state of its swaps
+          description: Check the disk before anything restarts. Nothing is sent before it has been written.
+
+      - alert: MakerActionsFail
+        expr: xss_maker_breaker_tripped{breaker="failed_actions"} == 1
+        labels: { severity: page }
+        annotations:
+          summary: The maker's Solana transactions keep failing
+
+      - alert: MakerBlind
+        expr: max(xss_maker_breaker_tripped{breaker=~"wallets|health|attesters|deadline"}) == 1
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: The maker cannot see its wallets or the chains
+          description: "`maker-ctl status` says which. Swaps in progress need them too."
+
+      # Not `increase`: the series begins at 1, which Prometheus does not count
+      # as an increase. It stays until the maker restarts.
+      - alert: MakerDefrauded
+        expr: xss_maker_swaps_finished_total{outcome="defrauded"} > 0
+        labels: { severity: page }
+        annotations:
+          summary: A counterparty took the maker's funds and did not deliver
+
+      # A swap lasts half a day at most; its last sweep, a little more.
+      - alert: MakerSwapStuck
+        expr: xss_maker_oldest_swap_seconds > 57600
+        for: 10m
+        labels: { severity: page }
+        annotations:
+          summary: A swap has not ended after {{ $value | humanizeDuration }}
+          description: Its funds may be waiting for a sweep that keeps failing. Look for its id in the log.
+
+      - alert: MakerNotQuoting
+        expr: max(xss_maker_quoting) == 0
+        for: 15m
+        labels: { severity: ticket }
+        annotations:
+          summary: The maker quotes nothing
+          description: "`maker-ctl status` gives the reasons."
+
+      - alert: MakerPriceSourceLost
+        expr: xss_maker_price_source_used == 0
+        for: 1h
+        labels: { severity: ticket }
+        annotations:
+          summary: "{{ $labels.source }} does not take part in the price"
+
+      - alert: MakerLowOnSol
+        expr: xss_maker_inventory{asset="sol", kind="wallet"} < 0.2
+        for: 10m
+        labels: { severity: page }
+        annotations:
+          summary: The maker has {{ $value }} SOL left for fees and rent
+
+      - alert: MakerFrozenXmr
+        expr: xss_maker_exposure{cap="frozen_xmr"} > 0.5 * xss_maker_exposure_limit{cap="frozen_xmr"}
+        for: 1h
+        labels: { severity: ticket }
+        annotations:
+          summary: Buyers who vanished hold {{ $value }} XMR of the maker's
+
+      - alert: MakerMirrorBehind
+        expr: xss_maker_mirror_behind == 1
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: The standby copy of the swaps is out of date
+          description: Failing over now could lose the last steps. Check --mirror-dir.
+
+      - alert: MakerScreenListStale
+        expr: xss_maker_screen_list_stale == 1
+        for: 1h
+        labels: { severity: ticket }
+        annotations:
+          summary: The screening list is older than screen.max_age_days

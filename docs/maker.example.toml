@@ -1,0 +1,113 @@
+# Configuration of `xmr-sol-swap maker --config`. Every line but those marked
+# "set this" shows the default: delete what you do not change.
+#
+# `maker-ctl reload` reads the file again. [feeds], [cold] and switching
+# [fixed] on or off need a restart.
+
+[quotes]
+min_xmr = "0.01"
+max_xmr = "10"
+buy_xmr = true                 # serve takers that buy XMR
+sell_xmr = true                # serve takers that sell XMR
+confirmations = 10             # larger swaps always get more (PROTOCOL.md §9)
+validity_secs = { buy_xmr = 120, sell_xmr = 420 }
+upfront_fee = "0.0002"         # XMR a seller pays before this maker locks
+upfront_fee_bps = 0            # the same, in proportion to the swap, on top
+min_fee_confirmations = 1
+max_gas_top_up = 5_000_000     # lamports for a seller without SOL; 0 refuses
+
+[feeds]
+sources = ["kraken", "bitfinex", "coingecko"]
+refresh_secs = 10
+max_age_secs = 60
+aggregator_max_age_secs = 180  # coingecko
+direct = []                    # sources reached without --proxy
+# token = "USDC"               # for a maker of USDC or USDT
+
+# Your own price service, or any JSON document with the prices in it:
+# [[feeds.json]]
+# name = "desk"
+# url = "https://prices.example/v1/latest"
+# time = "/timestamp"                                    # unix seconds
+# xmr = { bid = "/xmr_usd/bid", ask = "/xmr_usd/ask" }   # JSON pointers
+# sol = { price = "/sol_usd" }
+
+[price]
+min_sources = 2
+max_band_bps = 100             # widest bid/ask spread of a usable price
+max_divergence_bps = 200       # between sources
+jump_bps = 500                 # a faster move stops quoting ...
+jump_window_secs = 60
+jump_cooldown_secs = 300       # ... for this long
+# min_price = 2.0              # never quote outside, in whole SOL per XMR
+# max_price = 20.0
+
+[spread]
+base_bps = 50
+direction_bps = { buy_xmr = 0, sell_xmr = 0 }
+size_tiers = [
+  { up_to_xmr = 1, bps = 0 },
+  { up_to_xmr = 5, bps = 15 },
+  { up_to_xmr = 25, bps = 40 },
+]
+option_weight = 0.5            # share of the taker's option that is charged
+min_spread_bps = 30
+max_spread_bps = 400           # a quote that needs more is refused
+sigma_annual = 0.675           # volatility of the XMR/SOL price
+sigma_auto = false             # estimate it from the prices seen
+
+[inventory]
+target_xmr_share = 0.5         # of the maker's value
+deadband = 0.10
+floor = 0.15
+max_widen_bps = 150
+max_improve_bps = 100
+
+[risk]
+max_open_xmr = "50"            # set this: the most XMR at risk at once
+max_open_asset = 300_000_000_000  # set this: the same in lamports (or token units)
+# The rest follows from max_xmr unless you say otherwise:
+# max_open_ready_required_xmr = "30"   # XMR only a buyer can free
+# max_frozen_xmr = "20"                # this much frozen stops buys
+# max_open_fast_fee_xmr = "20"
+# max_new_xmr_per_hour = "100"
+# max_new_swaps_per_hour = 60
+# max_open_per_address = 2
+# walkaway_cooldown_secs = 86_400
+
+[breakers]
+balance_drop_bps = 200
+failed_actions = 5
+
+[float]
+min_lamports = 100_000_000     # SOL never offered: it pays for transactions
+outputs = 0                    # keep this many XMR outputs of one swap's size
+# output_xmr = "10"
+
+# Excess funds go to addresses whose keys are not on this machine.
+# [cold]
+# xmr_address = "4..."
+# max_xmr = "40"
+# sol_address = "..."
+# max_lamports = 250_000_000_000
+
+# When a side falls under `trigger` of its target, the maker says so in its
+# log and event log, and runs a command of yours with the side (`xmr` or
+# `asset`) and the amount missing.
+[rebalance]
+trigger = 0.3
+command = []                   # ["/usr/local/bin/rebalance"]
+
+# Solana addresses this maker does not serve. Off unless you name a file: its
+# first line is `# YYYY-MM-DD`, then one address per line.
+[screen]
+# file = "/etc/maker/screen.txt"
+max_age_days = 30
+log_matches = false
+
+# Where takers reach this maker, as told to whoever asks what it offers.
+[descriptor]
+addresses = []                 # ["maker.example:7070", "....onion:7070"]
+
+[events]
+retention_days = 90            # encrypted log of quotes and swaps; 0 keeps none

@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+exclude = ["onchain"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/afterlife0x/XMRail"
+rust-version = "1.89" # std::fs::File::try_lock
+
+[profile.release]
+overflow-checks = true

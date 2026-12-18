@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  AGAVE_VERSION: "4.1.2"
+  ANCHOR_VERSION: "1.2.2"
+  KANI_VERSION: "0.68.0"
+  PROMETHEUS_VERSION: "3.1.0"
+
+jobs:
+  rust:
+    name: Format, lint and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo clippy --workspace --all-targets --features swap-cli/fault-injection -- -D warnings
+      - run: cargo test --workspace
+
+  proofs:
+    name: Formal proofs (Kani)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Kani
+        run: |
+          cargo install --locked kani-verifier --version "${KANI_VERSION}"
+          cargo kani setup
+      - run: cargo kani -p swap-proofs
+
+  vectors:
+    name: Independent test-vector check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/verify-vectors.py
+
+  alerts:
+    name: Alerting rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check with promtool
+        run: |
+          promtool() {
+            docker run --rm -v "$PWD:/repo:ro" --entrypoint promtool "prom/prometheus:v${PROMETHEUS_VERSION}" "$@"
+          }
+          promtool check rules /repo/docs/maker-alerts.yml
+          promtool test rules /repo/scripts/maker-alerts-test.yml
+
+  program:
+    name: Solana program
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: onchain
+          cache-directories: ~/.cargo/bin
+      - name: Install Agave
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/v${AGAVE_VERSION}/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - name: Install Anchor
+        run: |
+          if ! anchor --version 2>/dev/null | grep -q "${ANCHOR_VERSION}"; then
+            cargo install --git https://github.com/solana-foundation/anchor --tag "v${ANCHOR_VERSION}" anchor-cli --locked --force
+          fi
+      - name: Format and lint
+        working-directory: onchain
+        run: |
+          cargo fmt --all --check
+          cargo clippy -p xmr-sol-escrow --all-targets -- -D warnings
+      - name: Build
+        working-directory: onchain
+        run: anchor build
+      - name: Test on the SBF runtime
+        working-directory: onchain
+        run: cargo test -p xmr-sol-escrow

@@ -227,6 +227,28 @@ complete for v1. Before mainnet the project needs an external audit of the progr
 client and the specification, and a verifiable build of the program deployed without an
 upgrade authority.
 
+## Donations
+
+To support the development of XMRail:
+
+**Monero (XMR)**
+
+```
+42KbdYM8PQ6fQFLEryJXnCiq9Jb1eCo66QXWVinDTkVDfJPvnGYRosqLsFcbrFR1g9dhoaFnuQCG85k9kCNNfUixQhwAUM7
+```
+
+**Solana (SOL)**
+
+```
+4dfaAFxD4BmAw3mGCcYYuxGVb2D12wxoFCPvBtPDqJzG
+```
+
+**Bitcoin (BTC)**
+
+```
+bc1qw4h67yyyelq9uwsx04t8439j3nt7wf9ae2cghn
+```
+
 ## Security
 
 Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md). Do not open
